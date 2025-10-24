@@ -1,0 +1,34 @@
+1. Project Goal
+Automatically fill a Google Form using data stored in a JSON file and push the project to a GitHub repository.
+
+2. JSON-based Input
+  All form inputs are stored in details.json. This allows for dynamic input, so the script can be reused for different data sets.
+
+3. Selenium Automation
+  Libraries used: selenium, time, json
+
+Approach:
+a) Read JSON file to fetch form URL and field values.
+b) Define a dictionary of XPaths for all input fields.
+c) Loop over each field:
+d) Locate the element by XPath
+e) Send keys from JSON
+f) Wait 3 seconds after each entry to ensure smooth input
+g) Take a screenshot after filling the form by save method.
+
+4. Validations
+a) Ensure all mandatory fields are filled.
+b) Validate Contact Number is exactly 10 digits before submitting.
+c) Raise errors if mandatory fields are missing in JSON.
+
+5. Generate requirements.txt automatically:pip freeze > requirements.txt
+
+6. GitHub Integration:
+  a) Initialize git in the project folder: git init
+  b) Add .gitignore to exclude virtual environment (env/)
+  c) Add remote with token authentication
+  d) Clear cached credentials if 403 errors appear.
+  e) Push code: git push -u origin main. 
+  f) Clear cached credentials: Open Control Panel → Credential Manager → Windows Credentials
+                               Look for any entries related to github.com
+                               Remove them
